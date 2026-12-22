@@ -408,12 +408,12 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') $('winOverlay').hidden = true;
 });
 $('shareBtn').addEventListener('click', function () {
-  var text = '🃏 JodiDost Memory Match' + (state.daily ? ' — Aaj ka challenge' : '') +
+  var text = '🃏 MemoryMatch Memory Match' + (state.daily ? ' — Aaj ka challenge' : '') +
     '\n⭐ Score: ' + state.score + ' · ⏱️ ' + fmtTime(state.elapsed) +
     ' · 👆 ' + state.moves + ' moves · 🔥 Best combo ×' + state.bestCombo +
     '\nMera score tod ke dikhao: https://siddhesh3586.github.io/memory-game/';
   if (navigator.share) {
-    navigator.share({ title: 'JodiDost — Memory Match', text: text }).catch(function () { /* user cancelled */ });
+    navigator.share({ title: 'MemoryMatch — Memory Match', text: text }).catch(function () { /* user cancelled */ });
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(function () { toast('Score copy ho gaya — dost ko bhejo! 📤'); });
   } else {

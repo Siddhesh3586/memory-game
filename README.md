@@ -1,4 +1,4 @@
-# JodiDost — Memory Match Game
+# MemoryMatch — Memory Match Game
 
 **Jodi milao, yaad tez karo.** A premium, mobile-first memory match game in Hinglish.
 
