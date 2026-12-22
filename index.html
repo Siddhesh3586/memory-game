@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JodiDost — Memory Match Game | Jodi milao, yaad tez karo</title>
+<meta name="description" content="JodiDost is a premium memory match game: 3 levels, 4 desi themes, daily challenge, combo scoring, hints, best scores and history — all saved in your browser.">
+<meta property="og:title" content="JodiDost — Memory Match Game">
+<meta property="og:description" content="Jodi milao, yaad tez karo. 3 levels, 4 themes, daily challenge aur combo score.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7c2d3e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='30' height='42' rx='7' fill='%237c2d3e' transform='rotate(-8 21 31)'/%3E%3Crect x='28' y='10' width='30' height='42' rx='7' fill='%23e9a426' transform='rotate(8 43 31)'/%3E%3Ccircle cx='43' cy='31' r='8' fill='%23fff6e9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="JodiDost home"><span class="brand-mark" aria-hidden="true">🃏</span><span>Jodi<em>Dost</em></span></a>
+  <div class="top-actions">
+    <button id="soundBtn" class="pill-btn" type="button" aria-pressed="true">🔊 Sound on</button>
+    <button id="dailyBtn" class="pill-btn gold" type="button">📅 Aaj ka challenge</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="eyebrow">Memory match · Dimaag ki kasrat</p>
+    <h1>Jodi milao,<br><span>yaad tez karo.</span></h1>
+    <p class="sub">Cards palto, ek jaise do dhundo, combo banao. Kam moves, tez time, zyada score — bas itna sa khel hai, par rukna mushkil hai.</p>
+    <div class="hero-stats" aria-label="Tumhare stats">
+      <div class="hstat"><b id="statPlayed" data-count="0">0</b><span>games khele</span></div>
+      <div class="hstat"><b id="statWon" data-count="0">0</b><span>games jeete</span></div>
+      <div class="hstat"><b id="statBest" data-count="0">0</b><span>best score</span></div>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-label="Game settings">
+    <div class="control-row">
+      <div>
+        <h2 class="label">Level chuno</h2>
+        <div class="segmented" id="levelGroup" role="group" aria-label="Level">
+          <button type="button" data-level="easy">😊 Aasan<small>6 jodi</small></button>
+          <button type="button" data-level="medium" class="active">🔥 Medium<small>8 jodi</small></button>
+          <button type="button" data-level="hard">🧠 Mushkil<small>12 jodi</small></button>
+        </div>
+      </div>
+      <div>
+        <h2 class="label">Theme chuno</h2>
+        <div class="chips" id="themeGroup" role="group" aria-label="Theme">
+          <button type="button" data-theme="khana" class="active">🍛 Desi Khana</button>
+          <button type="button" data-theme="janwar">🦁 Janwar</button>
+          <button type="button" data-theme="phal">🍎 Phal-Sabzi</button>
+          <button type="button" data-theme="safar">✈️ Safar</button>
+        </div>
+      </div>
+    </div>
+    <label class="peek-toggle"><input type="checkbox" id="peekToggle" checked> <span>Shuru mein 2 second ki jhalak dikhao</span></label>
+  </section>
+
+  <section class="game reveal" aria-label="Memory game board">
+    <div class="hud" aria-live="polite">
+      <div class="hud-item"><span>⏱️ Time</span><b id="hudTime">0:00</b></div>
+      <div class="hud-item"><span>👆 Moves</span><b id="hudMoves">0</b></div>
+      <div class="hud-item"><span>💞 Jodi</span><b id="hudMatches">0/8</b></div>
+      <div class="hud-item combo"><span>🔥 Combo</span><b id="hudCombo">×0</b></div>
+      <div class="hud-item score"><span>⭐ Score</span><b id="hudScore">0</b></div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Jodi progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
+    <p class="status" id="statusText">Pehla card palto — jhalak yaad hai na?</p>
+    <div class="board medium" id="board" aria-label="Cards"></div>
+    <div class="game-actions">
+      <button id="newGameBtn" class="btn primary" type="button">🔀 Naya game</button>
+      <button id="hintBtn" class="btn" type="button">💡 Hint (<span id="hintCount">2</span>)</button>
+      <button id="peekBtn" class="btn" type="button">👀 Ek jhalak</button>
+    </div>
+    <p class="fineprint">Hint −30 points · Ek jhalak −50 points · Galat jodi −10 points. Score aur best record sirf tumhare browser mein save hota hai.</p>
+  </section>
+
+  <section class="grid-2">
+    <article class="panel reveal">
+      <h2>🏆 Best records</h2>
+      <div id="bestList" class="best-list"></div>
+    </article>
+    <article class="panel reveal">
+      <h2>🕘 Pichhle games</h2>
+      <div id="historyList" class="history-list"></div>
+    </article>
+  </section>
+
+  <section class="panel reveal how">
+    <h2>Kaise khelein?</h2>
+    <ol>
+      <li><b>Jhalak dekho</b> — shuru ke 2 second mein saare cards dikhenge. Jagah yaad kar lo.</li>
+      <li><b>Do cards palto</b> — ek jaise nikle toh jodi pakki, warna wapas palat jayenge.</li>
+      <li><b>Combo banao</b> — lagataar sahi jodi pe extra points milte hain.</li>
+      <li><b>Aaj ka challenge</b> — roz ek fixed board, sabke liye ek jaisa. Dost ko score bhej ke challenge karo!</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>JodiDost · Banaya Siddhesh ne · Koi login nahi, koi data bahar nahi — sab kuch tumhare browser mein.</p>
+</footer>
+
+<div class="overlay" id="winOverlay" hidden>
+  <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <p class="win-emoji" aria-hidden="true">🎉</p>
+    <h2 id="winTitle">Saari jodi mil gayi!</h2>
+    <p class="stars" id="winStars" aria-label="Star rating">★★★</p>
+    <div class="win-stats">
+      <div><b id="winScore">0</b><span>score</span></div>
+      <div><b id="winTime">0:00</b><span>time</span></div>
+      <div><b id="winMoves">0</b><span>moves</span></div>
+      <div><b id="winAccuracy">0%</b><span>sahi %</span></div>
+    </div>
+    <p class="win-note" id="winNote"></p>
+    <div class="win-actions">
+      <button id="againBtn" class="btn primary" type="button">🔁 Phir se khelo</button>
+      <button id="shareBtn" class="btn" type="button">📤 Score share karo</button>
+      <button id="closeWinBtn" class="btn ghost" type="button">Band karo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
