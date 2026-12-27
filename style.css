@@ -131,3 +131,166 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 18px 34
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ============================================================
+   Uniqueness pass — Playing-Card Table
+   Deep green felt table with a burgundy rail, cream playing
+   cards with gold-foil double borders and corner suits, HUD
+   as poker score chips, serif card-face typography.
+   Overrides only — features, ids, content, flip mechanics
+   untouched. NOTE: no transform is ever set on .card-btn,
+   .card-inner or .card-face here (flip/deal/shake own those);
+   cards are restyled via faces, borders and shadows only.
+   ============================================================ */
+:root{
+  --bg:#f7ecd2;--bg2:#e9dcbc;--ink:#2b1a12;--muted:#7a5c3e;
+  --maroon:#6e1423;--maroon-dark:#4a0d18;--saffron:#c9a227;--saffron-soft:#f0dfae;
+  --teal:#14532d;--teal-soft:#e3ecd2;--card:#fff8e7;--line:#d9c08a;
+  --felt:#0e3524;--felt-deep:#071f15;--gold:#c9a227;--cream:#fff8e7;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+/* the felt table itself: cheap radial-dot nap, no blur */
+body{
+  color:var(--cream);
+  background-color:var(--felt-deep);
+  background-image:
+    radial-gradient(ellipse 90% 480px at 50% -60px,rgba(201,162,39,.16),transparent 60%),
+    radial-gradient(rgba(255,248,231,.055) 1px,transparent 1.4px),
+    linear-gradient(180deg,#14402c,var(--felt) 42%,var(--felt-deep));
+  background-size:auto,9px 9px,auto;
+}
+.grain{opacity:.16;mix-blend-mode:normal;
+  background-image:radial-gradient(rgba(201,162,39,.35) 1px,transparent 1px);background-size:15px 15px}
+/* GSAP owns the entrance now (card-deal); without JS/CDN content
+   is simply visible — nothing is hidden in CSS. */
+.reveal{animation:none}
+
+/* ---------- topbar: burgundy rail with gold pinstripe ---------- */
+.topbar{background:linear-gradient(180deg,#5d1020,var(--maroon-dark));
+  border-bottom:4px double var(--gold);backdrop-filter:none;color:var(--cream)}
+.brand{color:var(--cream);letter-spacing:.01em}
+.brand em{color:var(--gold)}
+.brand-mark{background:var(--cream);border:1.5px solid var(--gold);border-radius:7px;
+  box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pill-btn{background:var(--cream);border:1.5px solid var(--gold);border-radius:8px;color:var(--maroon)}
+.pill-btn.gold{background:linear-gradient(180deg,#dcb63e,var(--gold));border-color:#8a6d14;color:#3a2a05}
+
+/* ---------- hero: card-face serif on the felt ---------- */
+.eyebrow{color:var(--gold);letter-spacing:.24em}
+.eyebrow::before{content:"♠ "}
+.eyebrow::after{content:" ♠"}
+.hero h1{color:var(--cream);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero h1 span{color:var(--gold)}
+.hero h1 span::after{background:var(--maroon);height:.2em;bottom:2px;border-radius:2px}
+.sub{color:#e6d9bc}
+/* hero stats: three cream mini-cards laid on the table */
+.hstat{background:var(--cream);border:1.5px solid var(--maroon);border-radius:9px;
+  outline:1px solid var(--gold);outline-offset:-5px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.hstat:nth-child(1){transform:rotate(-1.2deg)}
+.hstat:nth-child(3){transform:rotate(1.2deg)}
+.hstat b{color:var(--maroon)}
+.hstat span{color:var(--muted)}
+
+/* ---------- panels: cream playing cards, double border ---------- */
+.panel{background:linear-gradient(180deg,#fffaf0,var(--cream));
+  border:1.5px solid var(--maroon);border-radius:12px;
+  outline:1px solid var(--gold);outline-offset:-6px;
+  box-shadow:0 16px 34px rgba(0,0,0,.42);color:var(--ink)}
+.panel h2{color:var(--maroon)}
+.label{color:var(--maroon)}
+.segmented{background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.segmented button{border-radius:7px;color:#6b4a2f}
+.segmented button.active{background:var(--maroon);color:var(--cream);
+  box-shadow:inset 0 0 0 1px var(--gold),0 6px 14px rgba(74,13,24,.4)}
+.chips button{background:#fffdf4;border:1.5px solid var(--maroon);border-radius:8px;color:var(--ink)}
+.chips button.active{background:var(--teal);border-color:var(--gold);color:var(--cream)}
+.peek-toggle{color:#5c4128}
+.peek-toggle input{accent-color:var(--maroon)}
+
+/* ---------- game: the table centre, burgundy rail ---------- */
+.game{
+  background-color:#0b2c1e;
+  background-image:
+    radial-gradient(rgba(255,248,231,.06) 1px,transparent 1.4px),
+    radial-gradient(ellipse 80% 70% at 50% 42%,#17573a,#0b2c1e 78%);
+  background-size:9px 9px,auto;
+  border:10px solid var(--maroon-dark);border-radius:30px;
+  outline:2px solid var(--gold);outline-offset:-17px;
+  box-shadow:inset 0 0 0 2px rgba(201,162,39,.35),0 24px 48px rgba(0,0,0,.5);
+}
+.game::before{display:none} /* kill the generic sheen sweep */
+/* HUD: poker score chips on the felt */
+.hud-item{background:var(--maroon);border:3px dashed rgba(255,248,231,.85);border-radius:14px;
+  box-shadow:0 0 0 2px var(--maroon),0 8px 16px rgba(0,0,0,.4);color:var(--cream)}
+.hud-item span{color:var(--saffron-soft)}
+.hud-item b{color:var(--cream)}
+.hud-item.combo{background:#8a3b12;box-shadow:0 0 0 2px #8a3b12,0 8px 16px rgba(0,0,0,.4)}
+.hud-item.combo b{color:#ffd98a}
+.hud-item.score{background:linear-gradient(180deg,#dcb63e,var(--gold));
+  box-shadow:0 0 0 2px #8a6d14,0 8px 16px rgba(0,0,0,.4)}
+.hud-item.score span{color:#5c430a}
+.hud-item.score b{color:#3a2a05}
+.progress{background:rgba(0,0,0,.35);border:1px solid var(--gold)}
+.progress i{background:repeating-linear-gradient(45deg,var(--gold) 0 12px,#a8841c 12px 24px)}
+.status{color:#f0dfae}
+.fineprint{color:#cdbd97}
+
+/* ---------- board cards: faces/borders/shadows ONLY ---------- */
+.card-face{border-radius:9px}
+.card-back{
+  background:
+    radial-gradient(circle at 50% 50%,rgba(201,162,39,.55) 0 6px,transparent 7px),
+    repeating-linear-gradient(45deg,rgba(201,162,39,.28) 0 2px,transparent 2px 11px),
+    repeating-linear-gradient(-45deg,rgba(255,248,231,.13) 0 2px,transparent 2px 11px),
+    linear-gradient(150deg,#7d1a2c,var(--maroon-dark));
+  border:3px solid var(--cream);
+  outline:1px solid var(--gold);outline-offset:-8px;
+  color:var(--gold);
+  box-shadow:0 9px 18px rgba(0,0,0,.5);
+}
+.card-front{background:linear-gradient(180deg,#fffdf4,var(--cream));
+  border:1.5px solid var(--maroon);
+  outline:1px solid var(--gold);outline-offset:-5px;
+  box-shadow:0 9px 18px rgba(0,0,0,.45)}
+/* corner-rank suit, like a real card face */
+.card-front::before{content:"♠";position:absolute;top:3px;left:7px;
+  font-size:.82rem;line-height:1;color:var(--maroon)}
+.card-front .name{color:var(--maroon)}
+.card-btn.matched .card-front{background:linear-gradient(180deg,#eef4dd,var(--teal-soft));
+  border-color:var(--teal);outline-color:var(--gold)}
+.card-btn.matched .card-front::after{color:var(--teal)}
+.card-btn.hint-glow .card-back{box-shadow:0 0 0 4px var(--gold),0 12px 24px rgba(201,162,39,.6)}
+.card-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:9px}
+
+/* ---------- actions: card-tab buttons ---------- */
+.btn{background:var(--cream);border:1.5px solid var(--gold);border-radius:9px;color:var(--maroon);
+  box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.btn:hover{box-shadow:0 12px 24px rgba(0,0,0,.45)}
+.btn.primary{background:linear-gradient(180deg,#7d1a2c,var(--maroon));border-color:var(--gold);color:var(--cream)}
+.btn.ghost{background:transparent;color:var(--maroon);box-shadow:none}
+
+/* ---------- records / how-to / footer ---------- */
+.best-row,.history-row{border-bottom:1px dashed var(--line)}
+.best-row b,.history-row b{color:var(--maroon)}
+.how ol{color:#4a3220}
+footer{color:#cdbd97}
+
+/* ---------- win overlay: the winning hand ---------- */
+.overlay{background:rgba(4,20,13,.74);backdrop-filter:none}
+.win-card{background:linear-gradient(180deg,#fffaf0,var(--cream));
+  border:1.5px solid var(--maroon);border-radius:14px;
+  outline:1px solid var(--gold);outline-offset:-7px;color:var(--ink)}
+.win-card h2{color:var(--maroon)}
+.stars{color:#b8860b;text-shadow:0 2px 0 var(--saffron-soft)}
+.win-stats div{background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.win-stats b{color:var(--maroon)}
+.toast{background:var(--maroon-dark);color:var(--cream);border:1.5px solid var(--gold);border-radius:10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+@media(max-width:640px){
+  .game{border-width:7px;border-radius:24px;outline-offset:-13px;padding:14px}
+  .hud{gap:5px}
+  .hud-item{border-width:2px;border-radius:11px;padding:7px 2px}
+  .panel{padding:16px}
+  .topbar{padding:10px 12px}
+}
