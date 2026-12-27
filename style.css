@@ -300,3 +300,8 @@ footer{color:#cdbd97}
    to the centre dot. Blockify inner + button so faces fill cells. */
 .card-btn{display:block;width:100%}
 .card-inner{display:block}
+
+/* Card sizing fix v2 (2026-12-27): absolute-fill inner so faces
+   fill the button cell regardless of percentage-height resolution. */
+.card-btn{position:relative}
+.card-inner{position:absolute;inset:0;width:auto;height:auto}
