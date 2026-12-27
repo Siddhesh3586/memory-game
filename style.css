@@ -294,3 +294,9 @@ footer{color:#cdbd97}
   .panel{padding:16px}
   .topbar{padding:10px 12px}
 }
+
+/* Card sizing fix (2026-12-27): .card-inner is a <span>; without
+   display:block its width/height were ignored and faces collapsed
+   to the centre dot. Blockify inner + button so faces fill cells. */
+.card-btn{display:block;width:100%}
+.card-inner{display:block}
